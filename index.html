@@ -55,7 +55,7 @@
   /* ── 앱 틀 ── */
   .app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr)}
   .top{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;
+    display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 14px;min-width:0;
     padding:10px clamp(12px,2.4vw,26px);
     background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);z-index:30;
@@ -65,7 +65,16 @@
   .brand .bi{font-size:25px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 3px 6px rgba(90,150,200,.3))}
   .brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.035em;color:#173A4F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand p{margin:0;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topright{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .topright{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
+
+  /* ── 내 앱 바로가기 ── */
+  .quick{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px}
+  .quick::-webkit-scrollbar{display:none}
+  .qbtn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:11px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:800;color:#3F647B;text-decoration:none;white-space:nowrap;transition:background .16s,border-color .16s,color .16s,transform .12s}
+  .qbtn em{font-style:normal;font-size:14px;line-height:1}
+  .qbtn:hover{background:#F2FAFF;border-color:#BFDFF5;color:var(--sky-d);transform:translateY(-1px)}
+  .qbtn:active{transform:scale(.97)}
+  .qbtn.weather em{filter:none}
   .status{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:#F3FAFF;border:1px solid #DCEDFA;font-size:12px;font-weight:700;color:#4C7189;white-space:nowrap}
   .status i{width:8px;height:8px;border-radius:50%;background:#C3D6E2;box-shadow:0 0 0 3px rgba(195,214,226,.35)}
   .status.on{background:#EFFAF4;border-color:#CFEEDD;color:#1F7C55}
@@ -115,6 +124,12 @@
   .bubble.only-media{padding:6px;background:#fff}
   .msg.me .bubble.only-media{background:linear-gradient(158deg,var(--me2),var(--me1))}
   .metaline{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#9DB1BF;padding:0 4px;letter-spacing:0}
+  .receipt{font-size:11px;line-height:1;font-weight:800;letter-spacing:-.04em;color:#AEC2CF;transition:color .2s}
+  .receipt.read{color:var(--sky);letter-spacing:-.06em}
+  .heart{display:inline-flex;align-items:center;gap:3px;height:18px;padding:0 6px;border-radius:99px;background:#FFF1F4;border:1px solid #FBD8E0;color:#D93B60;font-size:10.5px;font-weight:800;line-height:1;animation:heartpop .32s cubic-bezier(.3,1.6,.5,1)}
+  .heart.self{animation:none}
+  @keyframes heartpop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+  .bubble{transition:box-shadow .2s,transform .16s}
   .msg.me .metaline{flex-direction:row-reverse}
   .del{opacity:0;transition:opacity .14s,color .14s;font-size:11px;color:#9DB1BF;padding:1px 4px;border-radius:6px}
   .msg:hover .del{opacity:1}
@@ -163,7 +178,8 @@
   .msg.me .cb pre{background:rgba(255,255,255,.95);color:#274B61}
 
   /* ── 첨부 보드 ── */
-  .board{border-left:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(10px);display:flex;flex-direction:column;min-height:0}
+  .board{border-left:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(10px);display:none;flex-direction:column;min-height:0}
+  .board.open{display:flex}
   .boardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 10px}
   .boardhead h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#1E4560;display:flex;align-items:center;gap:6px}
   .boardhead .cnt{font-size:11px;font-weight:800;color:var(--sky-d);background:#EDF7FF;border:1px solid #DAEBF9;border-radius:99px;padding:2px 8px}
@@ -179,7 +195,8 @@
   .bfiles a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .bsec{margin:14px 2px 3px;font-size:10.5px;font-weight:800;color:#93AABB;letter-spacing:.04em}
   .bempty{margin:22px 4px;font-size:12.5px;font-weight:600;color:#9CB1C0;line-height:1.7;text-align:center}
-  .boardclose{display:none}
+  .boardclose{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;color:#6C8CA1;flex:0 0 auto}
+  .boardclose:hover{background:#F1F8FE;color:var(--sky-d)}
 
   /* ── 입력 ── */
   .composer{position:relative;padding:10px clamp(12px,3vw,40px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.92) 32%,#fff);border-top:1px solid var(--line);z-index:20}
@@ -219,10 +236,17 @@
   /* ── 좁은 화면 ── */
   @media (max-width:1080px){
     .main{grid-template-columns:minmax(0,1fr)}
-    .board{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);z-index:60;transform:translateX(100%);transition:transform .22s ease;box-shadow:-24px 0 60px -40px rgba(12,45,66,.6);background:#fff}
-    .board.open{transform:none}
-    .boardclose{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;color:#6C8CA1}
+    .board{display:flex;position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);z-index:60;transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s ease;box-shadow:-24px 0 60px -40px rgba(12,45,66,.6);background:#fff}
+    .board.open{transform:none;visibility:visible}
+    .boardclose{width:30px;height:30px;font-size:13px}
     .brand p{display:none}
+    .quick{order:3;flex:1 0 100%;justify-content:flex-start;padding:0 0 1px}
+    .top{gap:8px 10px}
+    .topright{margin-left:auto}
+  }
+  @media (max-width:760px){
+    .qbtn{padding:0 9px}
+    .qbtn .lbl{display:none}
   }
   @media (max-width:640px){
     body{font-size:14.5px}
@@ -234,6 +258,8 @@
     .tbtn{height:28px;padding:0 9px;font-size:11.5px}
     .tbtn .lbl{display:none}
     .tbtn.clearall{display:none}
+    .qbtn{height:28px;padding:0 8px;border-radius:9px}
+    .qbtn em{font-size:13px}
     .msgs{padding:14px 12px 18px}
     .body{max-width:86%}
     .bubble{font-size:14px;padding:10px 12px}
@@ -271,15 +297,21 @@
         <p>글·사진·파일을 주고받는 나만의 방</p>
       </div>
     </div>
+    <nav class="quick" aria-label="내 앱 바로가기">
+      <a class="qbtn weather" href="https://rayrayryuuryuu.github.io/secretary-room/" target="_blank" rel="noopener noreferrer" title="비서실 · 오늘의 날씨"><em>☀️</em><span class="lbl">날씨</span></a>
+      <a class="qbtn" href="https://script.google.com/macros/s/AKfycbyFUnfhP5-qgHpl3dDxMrfLcyLX_hQryL59MfikIx-LwLnLkaGe1pVqaipYJybr2btC/exec" target="_blank" rel="noopener noreferrer" title="3학년 예약수첩"><em>📒</em><span class="lbl">예약수첩</span></a>
+      <a class="qbtn" href="https://rayrayryuuryuu.github.io/learning-diary/" target="_blank" rel="noopener noreferrer" title="래니래니 학습·성장 다이어리"><em>🌱</em><span class="lbl">다이어리</span></a>
+      <a class="qbtn" href="https://rayrayryuuryuu.github.io/raehyun-quest/" target="_blank" rel="noopener noreferrer" title="래현 퀘스트"><em>👾</em><span class="lbl">퀘스트</span></a>
+    </nav>
     <div class="topright">
       <span class="status" id="status"><i></i><b>연결 중…</b></span>
-      <button class="tbtn" id="btnBoard" aria-pressed="true">🖼 <span class="lbl">첨부 보드</span></button>
+      <button class="tbtn" id="btnBoard" aria-pressed="false" aria-controls="board">🖼 <span class="lbl">첨부 보드</span></button>
       <button class="tbtn ghost clearall" id="btnClear">🧹 전체 비우기</button>
       <button class="tbtn ghost icon" id="btnKey" title="열쇠말 다시 넣기" aria-label="열쇠말 다시 넣기">🔑</button>
     </div>
   </header>
 
-  <div class="main" id="main">
+  <div class="main noboard" id="main">
     <section class="chat" id="chat" aria-label="대화">
       <div class="msgs" id="msgs" role="log" aria-live="polite">
         <div class="inner" id="inner"></div>
@@ -310,6 +342,7 @@
       <div class="hints">
         <span><kbd>Enter</kbd> 전송 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 줄바꿈</span>
         <span class="h2">사진은 끌어다 놓거나 <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+        <span class="h2">말풍선 두 번 누르면 ❤️</span>
         <span class="grow"></span>
         <span id="saveState"></span>
       </div>
@@ -448,6 +481,7 @@
         '<div class="tip"><span class="k">📋</span><div><b>Ctrl+V</b> — 캡처·스크린샷을 바로 붙여넣기</div></div>' +
         '<div class="tip"><span class="k">📥</span><div><b>끌어다 놓기</b> — 사진·PDF를 창에 떨어뜨리면 첨부</div></div>' +
         '<div class="tip"><span class="k">⌨️</span><div><b>Enter</b> 전송 · <b>Shift+Enter</b> 줄바꿈, 마크다운·코드도 그대로</div></div>' +
+        '<div class="tip"><span class="k">❤️</span><div><b>말풍선 두 번 누르면</b> 하트가 달리고, 다시 두 번 누르면 풀려요</div></div>' +
       '</div>';
     return d;
   }
@@ -506,7 +540,7 @@
 
     var av = document.createElement("div");
     av.className = "av";
-    av.textContent = m.sender === "ai" ? "🤖" : "🙋";
+    av.textContent = m.sender === "ai" ? "🤖" : "😊";
     av.setAttribute("aria-hidden", "true");
 
     var body = document.createElement("div");
@@ -536,7 +570,11 @@
         el.src = im.data;
         el.alt = im.name || "첨부 사진";
         el.loading = "lazy";
-        el.addEventListener("click", function(){ openLightbox(im.data, im.name); });
+        var tapTimer = null;
+        el.addEventListener("click", function(){
+          if(tapTimer){ clearTimeout(tapTimer); tapTimer = null; return; }
+          tapTimer = setTimeout(function(){ tapTimer = null; openLightbox(im.data, im.name); }, 230);
+        });
         g.appendChild(el);
       });
       if(g.children.length) body.appendChild(g);
@@ -560,9 +598,23 @@
 
     var meta = document.createElement("div");
     meta.className = "metaline";
+    if(m.heart){
+      var hb = document.createElement("span");
+      hb.className = "heart self";
+      hb.textContent = "❤️";
+      hb.title = "하트";
+      meta.appendChild(hb);
+    }
     var time = document.createElement("span");
     time.textContent = hhmm(m.created_at);
     meta.appendChild(time);
+    if(m.sender === "user"){
+      var rc = document.createElement("span");
+      rc.className = "receipt" + (m.read_by_ai ? " read" : "");
+      rc.textContent = m.read_by_ai ? "✓✓" : "✓";
+      rc.title = m.read_by_ai ? "똑똑이가 확인했어요" : "아직 확인 전이에요";
+      meta.appendChild(rc);
+    }
     var del = document.createElement("button");
     del.className = "del";
     del.type = "button";
@@ -574,6 +626,12 @@
 
     row.appendChild(av);
     row.appendChild(body);
+    row.addEventListener("dblclick", function(e){
+      if(e.target.closest && e.target.closest("a, button")) return;
+      var sel = window.getSelection();
+      if(sel && sel.removeAllRanges) sel.removeAllRanges();
+      toggleHeart(m.id);
+    });
     frag.appendChild(row);
     return frag;
   }
@@ -738,6 +796,86 @@
     document.body.removeChild(ta);
   }
 
+  /* ───────────────────────── 하트 · 읽음 표시 ───────────────────────── */
+  var heartBusy = Object.create(null);
+  var receiptTimer = null;
+  function rowOf(id){ return $("inner").querySelector('.msg[data-id="' + id + '"]'); }
+  function paintHeart(m, animate){
+    var row = rowOf(m.id);
+    if(!row) return;
+    var meta = row.querySelector(".metaline");
+    if(!meta) return;
+    var h = meta.querySelector(".heart");
+    if(m.heart){
+      if(!h){
+        h = document.createElement("span");
+        h.textContent = "❤️";
+        h.title = "하트";
+        meta.insertBefore(h, meta.firstChild);
+      }
+      h.className = "heart" + (animate ? "" : " self");
+    } else if(h){
+      h.remove();
+    }
+  }
+  function paintReceipt(m){
+    if(m.sender !== "user") return;
+    var row = rowOf(m.id);
+    if(!row) return;
+    var r = row.querySelector(".receipt");
+    if(!r) return;
+    r.className = "receipt" + (m.read_by_ai ? " read" : "");
+    r.textContent = m.read_by_ai ? "✓✓" : "✓";
+    r.title = m.read_by_ai ? "똑똑이가 확인했어요" : "아직 확인 전이에요";
+  }
+  function msgById(id){
+    for(var i = 0; i < S.msgs.length; i++) if(S.msgs[i].id === id) return S.msgs[i];
+    return null;
+  }
+  function toggleHeart(id){
+    var m = msgById(id);
+    if(!m || heartBusy[id]) return;
+    var next = !m.heart;
+    m.heart = next;
+    paintHeart(m, next);
+    heartBusy[id] = 1;
+    rpc("pc_desk_react", { p_token: TOKEN, p_id: id, p_heart: next })
+      .then(function(r){
+        if(r && r.ok === false) throw new Error("not found");
+        if(next) m.heart = !!r.heart;
+      })
+      .catch(function(e){
+        m.heart = !next;
+        paintHeart(m, false);
+        if(isAuthError(e)){ showGate("열쇠말이 만료됐어요. 다시 넣어 주세요."); return; }
+        toast("하트를 저장하지 못했어요 — 잠시 뒤 다시 시도해 주세요");
+      })
+      .then(function(){ delete heartBusy[id]; });
+  }
+  function scheduleReceiptSync(delay){
+    clearTimeout(receiptTimer);
+    receiptTimer = setTimeout(refreshFlags, delay == null ? 1400 : delay);
+  }
+  function refreshFlags(){
+    if(!TOKEN) return;
+    rpc("pc_desk_list", { p_token: TOKEN, p_after: 0, p_limit: 500 })
+      .then(function(r){
+        var list = (r && r.messages) || [];
+        var byId = Object.create(null);
+        list.forEach(function(m){ byId[m.id] = m; });
+        S.msgs.forEach(function(m){
+          var f = byId[m.id];
+          if(!f) return;
+          var wasRead = !!m.read_by_ai, wasHeart = !!m.heart;
+          m.read_by_ai = !!f.read_by_ai;
+          m.heart = !!f.heart;
+          if(wasRead !== m.read_by_ai) paintReceipt(m);
+          if(wasHeart !== m.heart) paintHeart(m, false);
+        });
+      })
+      .catch(function(){});
+  }
+
   /* ───────────────────────── 첨부 보드 ───────────────────────── */
   function renderBoard(){
     var host = $("boardBody");
@@ -823,6 +961,7 @@
           renderBoard();
           markRead();
           notify(list);
+          scheduleReceiptSync(1500);
         } else {
           renderBoard();
         }
@@ -1121,23 +1260,19 @@
   });
 
   function syncBoardMode(){
-    var narrow = window.matchMedia("(max-width:1080px)").matches;
-    $("btnBoard").setAttribute("aria-pressed", narrow ? "false" : "true");
-    $("board").classList.remove("open");
-    $("main").classList.toggle("noboard", narrow);
+    // 어느 화면 폭이든 첨부 보드는 '닫힘'에서 시작한다 (보고 싶을 때만 연다)
+    setBoard(false);
+  }
+  function boardOpen(){ return $("btnBoard").getAttribute("aria-pressed") === "true"; }
+  function setBoard(open){
+    $("btnBoard").setAttribute("aria-pressed", open ? "true" : "false");
+    $("board").classList.toggle("open", open);
+    $("main").classList.toggle("noboard", !open);
+    if(open) renderBoard();
   }
 
-  $("btnBoard").addEventListener("click", function(){
-    var on = $("btnBoard").getAttribute("aria-pressed") === "true";
-    $("btnBoard").setAttribute("aria-pressed", on ? "false" : "true");
-    $("board").classList.toggle("open", !on);
-    $("main").classList.toggle("noboard", on);
-  });
-  $("btnBoardClose").addEventListener("click", function(){
-    $("board").classList.remove("open");
-    $("btnBoard").setAttribute("aria-pressed", "false");
-    $("main").classList.add("noboard");
-  });
+  $("btnBoard").addEventListener("click", function(){ setBoard(!boardOpen()); });
+  $("btnBoardClose").addEventListener("click", function(){ setBoard(false); });
   $("btnClear").addEventListener("click", clearAll);
 
   $("btnPhoto").addEventListener("click", function(){ $("filePhoto").click(); });
@@ -1207,7 +1342,10 @@
   $("lbClose").addEventListener("click", closeLightbox);
   $("lightbox").addEventListener("click", function(e){ if(e.target === $("lightbox")) closeLightbox(); });
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && !$("lightbox").hidden) closeLightbox();
+    if(e.key === "Escape"){
+      if(!$("lightbox").hidden){ closeLightbox(); return; }
+      if(boardOpen()) setBoard(false);
+    }
   });
   document.addEventListener("visibilitychange", function(){
     if(!document.hidden){
