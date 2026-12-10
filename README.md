@@ -40,7 +40,7 @@ PC 브라우저에서 똑똑이에게 **글·사진·파일**을 바로 보내�
 ## 구조
 
 - `index.html` — 화면과 로직 전부(외부 라이브러리 없음, Pretendard 폰트만 CDN)
-- 데이터: Supabase RPC `pc_desk_list` · `pc_desk_post` · `pc_desk_mark_read` · `pc_desk_delete` · `pc_desk_react` (테이블 `public.pc_desk_messages`, 열쇠말 검사는 서버 함수 안에서만)
+- 데이터: Supabase RPC `pc_desk_list` · `pc_desk_post` · `pc_desk_mark_read` · `pc_desk_delete` · `pc_desk_react` · `pc_desk_flags` (테이블 `public.pc_desk_messages`, 열쇠말 검사는 서버 함수 안에서만)
 - 테이블은 RLS로 잠겨 있어 열쇠말 없이는 읽지도 쓰지도 못합니다.
 
 ## 개인용

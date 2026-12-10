@@ -858,12 +858,13 @@
   }
   function refreshFlags(){
     if(!TOKEN) return;
-    rpc("pc_desk_list", { p_token: TOKEN, p_after: 0, p_limit: 500 })
+    rpc("pc_desk_flags", { p_token: TOKEN, p_after: 0 })
       .then(function(r){
-        var list = (r && r.messages) || [];
+        var list = (r && r.flags) || [];
         var byId = Object.create(null);
         list.forEach(function(m){ byId[m.id] = m; });
         S.msgs.forEach(function(m){
+          if(heartBusy[m.id]) return;
           var f = byId[m.id];
           if(!f) return;
           var wasRead = !!m.read_by_ai, wasHeart = !!m.heart;
@@ -945,6 +946,8 @@
     if(!TOKEN) return;
     POLL_EVERY++;
     if(POLL_EVERY % 10 === 0) fullSync();
+    // 내가 보낸 글 중 아직 확인 전이 있으면 가벼운 상태 조회로 ✓✓ 로 바꾼다
+    if(S.msgs.some(function(m){ return m.sender === "user" && !m.read_by_ai; })) refreshFlags();
     var after = S.lastId;
     rpc("pc_desk_list", { p_token: TOKEN, p_after: after, p_limit: 200 })
       .then(function(r){
