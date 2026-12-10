@@ -956,6 +956,7 @@
         if(!list.length) return;
         list.forEach(function(m){
           if(SEEN[m.id]) return;
+          if(S.msgs.some(function(x){ return x.id === m.id; })) return;
           S.msgs.push(m);
           if(m.id > S.lastId) S.lastId = m.id;
           appendMsg(m);
@@ -1151,15 +1152,17 @@
     $("btnSend").textContent = "보내는 중…";
     rpc("pc_desk_post", { p_token: TOKEN, p_sender: "user", p_body: text, p_images: imgs, p_files: files })
       .then(function(r){
+        // pc_desk_post 는 {ok, message:{id, created_at, ...}} 로 돌려준다 → 서버 id를 써야 하트·읽음이 저장된다
+        var saved = (r && r.message) || {};
         var m = {
-          id: (r && r.id) || Date.now(),
+          id: saved.id || (r && r.id) || Date.now(),
           sender: "user", body: text,
           images: imgs, files: files,
-          created_at: (r && r.created_at) || new Date().toISOString(),
+          created_at: saved.created_at || (r && r.created_at) || new Date().toISOString(),
           read_by_ai: false, read_by_user: true
         };
         if(m.id > S.lastId) S.lastId = m.id;
-        S.msgs.push(m);
+        if(!S.msgs.some(function(x){ return x.id === m.id; })) S.msgs.push(m);
         SEEN[m.id] = 1;
         $("input").value = "";
         autoGrow();
